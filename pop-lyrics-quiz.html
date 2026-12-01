@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90–2010年代港台流行曲歌詞接龍測試（20題完整版）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --correct: #10b981;
+      --correct-bg: rgba(16, 185, 129, 0.14);
+      --wrong: #f43f5e;
+      --wrong-bg: rgba(244, 63, 94, 0.14);
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge-top {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #f8fafc 20%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border-color: transparent;
+    }
+    .status-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .status-top strong {
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+    .nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dot:hover { border-color: var(--accent); color: var(--text); }
+    .dot.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+      color: #fff;
+    }
+    .dot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #6ee7b7;
+    }
+    .dot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #fda4af;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+    }
+    .q-tag.revealed {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .hint-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .hint-btn:hover {
+      border-color: var(--warn);
+      color: #fcd34d;
+    }
+    .hint-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 3px solid var(--warn);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .hint-box.show { display: block; }
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #f8fafc;
+    }
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #2d3d54;
+      transform: translateY(-1px);
+    }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--correct);
+      color: #052e16;
+    }
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong);
+      color: #fff;
+    }
+    .rationale {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+    }
+    .rationale.show { display: block; }
+    .rationale strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-finish {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border-color: transparent;
+      color: #fff;
+    }
+    .result-card {
+      display: none;
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .result-card.show { display: block; }
+    .verdict-banner {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(79, 70, 229, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .verdict-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .verdict-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 6px 0 8px;
+      color: #fff;
+    }
+    .verdict-desc {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .breakdown-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .bar-row {
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .bar-bg {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border-radius: 999px;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-top">CANTOPOP &amp; MANDOPOP LYRICS CHALLENGE</div>
+      <h1>90–2010 年代港台流行曲歌詞接龍測試</h1>
+      <p class="subtitle">純歌詞記憶盲測（題目不提示歌名與歌手）· 系統將根據年代命中分佈推算受測者是否為 1980–2000 年出生</p>
+    </header>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="ALL">完整 20 題（港台混合 · 最準確）</button>
+      <button class="mode-btn" data-mode="HK">只測香港廣東歌（10 題）</button>
+      <button class="mode-btn" data-mode="TW">只測台灣華語歌（10 題）</button>
+    </div>
+
+    <div class="status-panel">
+      <div class="status-top">
+        <span>進度：<strong id="progress-text">1 / 20</strong>（已答 <span id="answered-count">0</span> 題）</span>
+        <span>目前得分：<strong id="score-text">0</strong></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="nav-dots" id="nav-dots"></div>
+    </div>
+
+    <main class="card" id="quiz-card">
+      <div class="q-meta">
+        <span class="q-tag" id="q-tag">第 1 題 · 純歌詞盲測</span>
+        <button class="hint-btn" id="hint-btn" type="button">💡 顯示提示</button>
+      </div>
+      <div class="hint-box" id="hint-box"></div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="rationale" id="rationale-box"></div>
+
+      <div class="controls">
+        <button class="btn" id="prev-btn" type="button">← 上一題</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-finish" id="finish-btn" type="button">查看世代分析報告</button>
+          <button class="btn btn-primary" id="next-btn" type="button">下一題 →</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="result-card" id="result-card">
+      <div class="verdict-banner">
+        <div class="verdict-label">世代出生年份推算結果</div>
+        <div class="verdict-title" id="verdict-title"></div>
+        <div class="verdict-desc" id="verdict-desc"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num" id="stat-total">0 / 20</div>
+          <div class="lbl">總答對題數</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-era-fit">-</div>
+          <div class="lbl">80–00 世代契合度</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-region">-</div>
+          <div class="lbl">曲風地域傾向</div>
+        </div>
+      </div>
+
+      <div class="breakdown-list" id="breakdown-list"></div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="copy-btn" type="button">📋 複製測試結果分享</button>
+        <button class="btn" id="restart-btn" type="button">🔄 重新開始測驗</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">已複製測試結果到剪貼簿！</div>
+
+  <script>
+    const ALL_QUESTIONS = [
+  {
+    "id": 1,
+    "era": "1990s",
+    "year": 1993,
+    "region": "HK",
+    "song": "Beyond《海闊天空》",
+    "question": "在經典粵語歌詞中，「原諒我這一生不羈放縱愛自由」緊接的下一句歌詞是什麼？",
+    "hint": "下一句表達了即使追求自由，內心依然存有對挫折的恐懼。",
+    "options": [
+      {
+        "text": "也會怕有一天會跌倒",
+        "isCorrect": true,
+        "rationale": "正確！出自 Beyond 1993 年經典《海闊天空》，「原諒我這一生不羈放縱愛自由，也會怕有一天會跌倒」。"
+      },
+      {
+        "text": "背棄了理想誰人都可以",
+        "isCorrect": false,
+        "rationale": "這是《海闊天空》緊接「也會怕有一天會跌倒」之後的下一句歌詞。"
+      },
+      {
+        "text": "仍然自由自我永遠高唱我歌",
+        "isCorrect": false,
+        "rationale": "這是《海闊天空》副歌後半段的歌詞，並非緊接在該句之後。"
+      },
+      {
+        "text": "今天我寒夜裡看雪飄過",
+        "isCorrect": false,
+        "rationale": "這是《海闊天空》主歌開頭的第一句歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "era": "1990s",
+    "year": 1997,
+    "region": "TW",
+    "song": "張惠妹《聽海》",
+    "question": "在經典台灣情歌中，「寫信告訴我今天，海是什麼顏色」之後，對應「灰色」與「藍色」的歌詞是哪一句？",
+    "hint": "「灰色」代表不想開口說話，「藍色」則代表一種低落的情緒。",
+    "options": [
+      {
+        "text": "灰色是想念你，藍色是孤寂",
+        "isCorrect": false,
+        "rationale": "將張惠妹《聽海》（1997 年）的真實歌詞替換成意思相近的編造詞句。"
+      },
+      {
+        "text": "灰色是不想說，藍色是憂鬱",
+        "isCorrect": true,
+        "rationale": "正確！出自張惠妹 1997 年代表作《聽海》，林秋離填詞，「灰色是不想說，藍色是憂鬱」。"
+      },
+      {
+        "text": "灰色是沉默了，藍色是哭泣",
+        "isCorrect": false,
+        "rationale": "混淆了《聽海》副歌後段「聽海哭的聲音」的意象。"
+      },
+      {
+        "text": "灰色是忘不了，藍色是猶豫",
+        "isCorrect": false,
+        "rationale": "押韻相近但並非《聽海》的原始歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "era": "1990s",
+    "year": 1998,
+    "region": "HK/TW",
+    "song": "王菲《紅豆》",
+    "question": "以下哪一句歌詞緊接在「有時候，有時候，我會相信一切有盡頭」之後？",
+    "hint": "歌詞承接「有盡頭」的概念，提到聚散皆有時，沒有事物能永遠不變。",
+    "options": [
+      {
+        "text": "可是我有時候，寧願選擇留戀不放手",
+        "isCorrect": false,
+        "rationale": "這是王菲《紅豆》（1998 年）下一段副歌開頭的接續句。"
+      },
+      {
+        "text": "等到風景都看透，也許你會陪我看細水長流",
+        "isCorrect": false,
+        "rationale": "這是《紅豆》副歌的結尾句，並非緊接在第一句之後。"
+      },
+      {
+        "text": "相聚離開都有時候，沒有什麼會永垂不朽",
+        "isCorrect": true,
+        "rationale": "正確！出自王菲 1998 年《紅豆》，林夕填詞，「有時候，有時候，我會相信一切有盡頭；相聚離開都有時候，沒有什麼會永垂不朽」。"
+      },
+      {
+        "text": "還沒為你把紅豆，熬成纏綿的傷口",
+        "isCorrect": false,
+        "rationale": "這是《紅豆》主歌開頭的歌詞，並非副歌接句。"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "era": "2000s",
+    "year": 2003,
+    "region": "TW",
+    "song": "周杰倫《晴天》",
+    "question": "在千禧年代華語校園金曲中，「故事的小黃花，從出生那年就飄著」的下一句歌詞是什麼？",
+    "hint": "畫面從小黃花轉向公園裡的遊樂設施，隨記憶一直搖晃到現在。",
+    "options": [
+      {
+        "text": "吹著前奏望著天空，我想起花瓣試著掉落",
+        "isCorrect": false,
+        "rationale": "這是周杰倫《晴天》（2003 年）再下一段的歌詞，跳過了童年盪鞦韆的段落。"
+      },
+      {
+        "text": "為妳翹課的那一天，花落的那一天",
+        "isCorrect": false,
+        "rationale": "這是《晴天》進入副歌前的段落，並非主歌第二句。"
+      },
+      {
+        "text": "刮風這天我試過握著妳手，但偏偏雨漸漸大到我看妳不見",
+        "isCorrect": false,
+        "rationale": "這是《晴天》副歌的開頭，並非主歌接續句。"
+      },
+      {
+        "text": "童年的盪鞦韆，隨記憶一直晃到現在",
+        "isCorrect": true,
+        "rationale": "正確！出自周杰倫 2003 年《晴天》，「故事的小黃花，從出生那年就飄著，童年的盪鞦韆，隨記憶一直晃到現在」。"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "era": "2000s",
+    "year": 2003,
+    "region": "HK",
+    "song": "Twins《下一站天后》",
+    "question": "在經典粵語流行曲中，「站在大丸前，細心看看我的路」的下一句歌詞是什麼？",
+    "hint": "這句歌詞提到了港島線下一個地鐵站的名字，寓意成為樂壇天后。",
+    "options": [
+      {
+        "text": "再下個車站到天后，當然最好",
+        "isCorrect": true,
+        "rationale": "正確！出自 Twins 2003 年《下一站天后》，黃偉文填詞，巧用銅鑼灣大丸百貨與港鐵天后站雙關。"
+      },
+      {
+        "text": "但這雙眼總是看不到，其實我已得到",
+        "isCorrect": false,
+        "rationale": "這是 Twins《下一站天后》（2003 年）再後兩句的歌詞，跳過了車站到天后的句子。"
+      },
+      {
+        "text": "在百德新街的愛侶，面上有種顧盼自豪",
+        "isCorrect": false,
+        "rationale": "這是《下一站天后》副歌「最後變天后」之後的歌詞。"
+      },
+      {
+        "text": "即使有天開個唱，誰又要唱，他不可到現場",
+        "isCorrect": false,
+        "rationale": "這是《下一站天后》前一段副歌的結尾句。"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "era": "2000s",
+    "year": 2004,
+    "region": "TW",
+    "song": "五月天《倔強》",
+    "question": "以下哪一句歌詞緊接在「當我和世界不一樣，那就讓我不一樣」之後？",
+    "hint": "這句包含一個四字成語，形容以強硬對抗強硬的態度。",
+    "options": [
+      {
+        "text": "我如果對自己妥協，如果對自己說謊",
+        "isCorrect": false,
+        "rationale": "這是五月天《倔強》（2004 年）下一段主歌的接句，而非首段接句。"
+      },
+      {
+        "text": "堅持對我來說，就是以剛克剛",
+        "isCorrect": true,
+        "rationale": "正確！出自五月天 2004 年《倔強》，阿信作詞，「當我和世界不一樣，那就讓我不一樣，堅持對我來說，就是以剛克剛」。"
+      },
+      {
+        "text": "就算失望不能絕望",
+        "isCorrect": false,
+        "rationale": "這是《倔強》副歌後半段的核心句，並非主歌第二句。"
+      },
+      {
+        "text": "我和我最後的倔強，握緊雙手絕對不放",
+        "isCorrect": false,
+        "rationale": "這是《倔強》副歌的第一句，並非主歌第一句的接續。"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "era": "2000s",
+    "year": 2008,
+    "region": "HK",
+    "song": "謝安琪《囍帖街》",
+    "question": "在 2000 年代末的香港年度金曲中，「好景不會每日常在」緊接的下一句歌詞是什麼？",
+    "hint": "歌詞以一種只能向上攀爬的建築工具作比喻，提醒世事無常。",
+    "options": [
+      {
+        "text": "愛人沒有悲哀，沒有分開",
+        "isCorrect": false,
+        "rationale": "將謝安琪《囍帖街》（2008 年）的歌詞意象重新拼湊，並非原曲接句。"
+      },
+      {
+        "text": "忘掉種過的花，重新的出發",
+        "isCorrect": false,
+        "rationale": "這是《囍帖街》主歌開頭第一句，並非副歌「好景不會每日常在」的下一句。"
+      },
+      {
+        "text": "天梯不可只往上爬",
+        "isCorrect": true,
+        "rationale": "正確！出自謝安琪 2008 年橫掃四台大獎的《囍帖街》，黃偉文填詞，「好景不會每日常在，天梯不可只往上爬」。"
+      },
+      {
+        "text": "終須會時辰到，別怕",
+        "isCorrect": false,
+        "rationale": "這是《囍帖街》副歌後段的歌詞，中間隔了「愛人沒有悲哀」等句。"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "era": "2010s",
+    "year": 2011,
+    "region": "TW",
+    "song": "胡夏《那些年》",
+    "question": "在 2010 年代華語青春電影主題曲中，「又回到最初的起點，記憶中妳青澀的臉」之後緊接哪兩句？",
+    "hint": "歌詞提到終於來到婚禮這一天，以及書桌透明桌墊下的舊相片。",
+    "options": [
+      {
+        "text": "我們終於來到了這一天，桌墊下的老照片",
+        "isCorrect": true,
+        "rationale": "正確！出自胡夏 2011 年電影主題曲《那些年》，九把刀作詞，「又回到最初的起點，記憶中妳青澀的臉，我們終於來到了這一天，桌墊下的老照片」。"
+      },
+      {
+        "text": "無數回憶連結，今天男孩要赴女孩最後的約",
+        "isCorrect": false,
+        "rationale": "這是胡夏《那些年》（2011 年）再往後接續的兩句，中間跳過了「桌墊下的老照片」。"
+      },
+      {
+        "text": "黑板上排列組合，妳捨得解開嗎",
+        "isCorrect": false,
+        "rationale": "這是《那些年》主歌前半段的歌詞，位於「又回到最初的起點」之前。"
+      },
+      {
+        "text": "那些年錯過的大雨，那些年錯過的愛情",
+        "isCorrect": false,
+        "rationale": "這是《那些年》副歌的開頭，並非主歌後半段的接句。"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "era": "2010s",
+    "year": 2013,
+    "region": "HK",
+    "song": "張敬軒《青春常駐》",
+    "question": "在 2010 年代探討成長與懷舊的粵語歌中，「叮噹可否不要老，伴我長高」的下一句歌詞是什麼？",
+    "hint": "緊接在「叮噹」之後的，是另一位經典日本熱血動漫主角的名字。",
+    "options": [
+      {
+        "text": "歲月無聲消逝，歡笑不再早",
+        "isCorrect": false,
+        "rationale": "這是《青春常駐》（2013 年）副歌後段的歌詞，並非緊接在「伴我長高」之後。"
+      },
+      {
+        "text": "星矢可否不要老，伴我征討",
+        "isCorrect": true,
+        "rationale": "正確！出自張敬軒 2013 年《青春常駐》，黃偉文填詞，「叮噹可否不要老，伴我長高；星矢可否不要老，伴我征討」。"
+      },
+      {
+        "text": "為什麼只有我一秒都沒法變老",
+        "isCorrect": false,
+        "rationale": "將歌詞主題反轉改寫，並非原曲歌詞。"
+      },
+      {
+        "text": "超人可否不要老，伴我飛高",
+        "isCorrect": false,
+        "rationale": "將動漫角色「星矢」誤換成「超人」，是常見的記錯版本。"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "era": "2010s",
+    "year": 2015,
+    "region": "TW",
+    "song": "田馥甄《小幸運》",
+    "question": "在 2010 年代破億點擊華語情歌中，「我聽見雨滴落在青青草地」緊接的下一句歌詞是什麼？",
+    "hint": "同樣以「我聽見」開頭，描述校園裡遠方傳來的鐘聲。",
+    "options": [
+      {
+        "text": "可是我沒有聽見你的聲音",
+        "isCorrect": false,
+        "rationale": "這是田馥甄《小幸運》（2015 年）主歌的第三句，跳過了第二句的下課鐘聲。"
+      },
+      {
+        "text": "原來你是我最想留住的幸運",
+        "isCorrect": false,
+        "rationale": "這是《小幸運》副歌的第一句，並非主歌第二句。"
+      },
+      {
+        "text": "我聽見遠方下課鐘聲響起",
+        "isCorrect": true,
+        "rationale": "正確！出自田馥甄 2015 年《小幸運》，「我聽見雨滴落在青青草地，我聽見遠方下課鐘聲響起」。"
+      },
+      {
+        "text": "愛上你的時候還不懂感情",
+        "isCorrect": false,
+        "rationale": "這是《小幸運》主歌後段的歌詞，位於「沒有聽見你的聲音」之後。"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "era": "1990s",
+    "year": 1991,
+    "region": "HK",
+    "song": "張學友《每天愛你多一些》",
+    "question": "在 90 年代經典粵語情歌中，「而每過一天，每一天，這情深者」緊接的下一句歌詞是什麼？",
+    "hint": "歌詞直接點出這首經典情歌的歌名，表達愛意逐日遞增。",
+    "options": [
+      {
+        "text": "便愛你多些，然後再多一些",
+        "isCorrect": true,
+        "rationale": "正確！出自張學友 1991 年《每天愛你多一些》，林振強填詞，「而每過一天，每一天，這情深者，便愛你多些，然後再多一些」。"
+      },
+      {
+        "text": "我結果失方向，無言地嘆息",
+        "isCorrect": false,
+        "rationale": "這是《每天愛你多一些》前一段副歌的結尾句，並非緊接在「這情深者」之後。"
+      },
+      {
+        "text": "無求什麼，無尋什麼，突破思考領域",
+        "isCorrect": false,
+        "rationale": "這是《每天愛你多一些》主歌第一句的歌詞。"
+      },
+      {
+        "text": "讓每夜每朝，都一起過這生",
+        "isCorrect": false,
+        "rationale": "雖然符合情歌意境，但並非原曲歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "era": "1990s",
+    "year": 1995,
+    "region": "TW",
+    "song": "周華健《朋友》",
+    "question": "在華語樂壇傳唱度極高的友情金曲中，「朋友一生一起走，那些日子不再有」的下一句歌詞是什麼？",
+    "hint": "由四個三字短語組成，包含「一輩子」與「一杯酒」。",
+    "options": [
+      {
+        "text": "朋友不曾孤單過，一聲朋友你會懂",
+        "isCorrect": false,
+        "rationale": "這是周華健《朋友》（1995 年）副歌後半段的歌詞，並非緊接第二句。"
+      },
+      {
+        "text": "一句話，一輩子，一生情，一杯酒",
+        "isCorrect": true,
+        "rationale": "正確！出自周華健 1995 年《朋友》，劉思銘作詞，「朋友一生一起走，那些日子不再有，一句話，一輩子，一生情，一杯酒」。"
+      },
+      {
+        "text": "還有傷，還有痛，還要走，還有我",
+        "isCorrect": false,
+        "rationale": "這是《朋友》副歌的最後一句，並非緊接在「那些日子不再有」之後。"
+      },
+      {
+        "text": "這些年，一個人，風也過，雨也走",
+        "isCorrect": false,
+        "rationale": "這是《朋友》主歌開頭的第一句歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "era": "1990s",
+    "year": 1997,
+    "region": "HK",
+    "song": "楊千嬅《再見二丁目》",
+    "question": "在 90 年代末深具文藝氣息的粵語經典中，「原來過得很快樂，只我一人未發覺」的下一句歌詞是什麼？",
+    "hint": "歌詞提到放下執著的渴望，並以「歲月長」與「衣裳薄」作結。",
+    "options": [
+      {
+        "text": "滿街腳步突然靜了，滿天柏樹突然沒有動搖",
+        "isCorrect": false,
+        "rationale": "這是楊千嬅《再見二丁目》（1997 年）主歌開頭的句子，並非副歌接句。"
+      },
+      {
+        "text": "這刻在望著父親笑容時，竟不知不覺地哭了",
+        "isCorrect": false,
+        "rationale": "這是《再見二丁目》主歌中段的歌詞，與副歌無關。"
+      },
+      {
+        "text": "如能忘掉渴望，歲月長衣裳薄",
+        "isCorrect": true,
+        "rationale": "正確！出自楊千嬅 1997 年《再見二丁目》，林夕填詞，「原來過得很快樂，只我一人未發覺，如能忘掉渴望，歲月長衣裳薄」。"
+      },
+      {
+        "text": "無論於什麼角落，不假設你或會在旁",
+        "isCorrect": false,
+        "rationale": "這是《再見二丁目》緊接「衣裳薄」之後的再下一句歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "era": "1990s",
+    "year": 1999,
+    "region": "TW",
+    "song": "莫文蔚《陰天》",
+    "question": "在 90 年代末剖析都市感情觀的國語經典中，「陰天，在不開燈的房間，當所有思緒都一點一點沉澱」的下一句歌詞是什麼？",
+    "hint": "歌詞將愛情比喻為「精神鴉片」，並反問是否只是世紀末的消遣。",
+    "options": [
+      {
+        "text": "感情不就是你情我願，最好愛恨扯平兩不相欠",
+        "isCorrect": false,
+        "rationale": "這是莫文蔚《陰天》（1999 年）副歌的歌詞，並非主歌第二句。"
+      },
+      {
+        "text": "傻傻兩個人，笑得多甜",
+        "isCorrect": false,
+        "rationale": "這是《陰天》結尾反覆吟唱的句子，並非主歌開頭接句。"
+      },
+      {
+        "text": "開始總是分分鐘都妙不可言，誰都以為熱情它永不會減",
+        "isCorrect": false,
+        "rationale": "這是《陰天》第二段主歌的開頭，並非緊接在「一點一點沉澱」之後。"
+      },
+      {
+        "text": "愛情究竟是精神鴉片，還是世紀末的無聊消遣",
+        "isCorrect": true,
+        "rationale": "正確！出自莫文蔚 1999 年《陰天》，李宗盛詞曲，「愛情究竟是精神鴉片，還是世紀末的無聊消遣」。"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "era": "2000s",
+    "year": 2001,
+    "region": "HK",
+    "song": "陳奕迅《Shall We Talk》",
+    "question": "在千禧年代探討溝通的粵語金曲中，「陪我講，陪我講出我們最後何以生疏」的下一句歌詞是什麼？",
+    "hint": "以「誰怕講」開頭，並用一種孤獨的雙人舞蹈作比喻。",
+    "options": [
+      {
+        "text": "誰怕講，誰會可悲得過孤獨探戈",
+        "isCorrect": true,
+        "rationale": "正確！出自陳奕迅 2001 年《Shall We Talk》，林夕填詞，「陪我講，陪我講出我們最後何以生疏；誰怕講，誰會可悲得過孤獨探戈」。"
+      },
+      {
+        "text": "誰怕講，唯恐講出真相彼此更難過",
+        "isCorrect": false,
+        "rationale": "保留了「誰怕講」的開頭，但後半句為編造詞句，並非原曲的「孤獨探戈」。"
+      },
+      {
+        "text": "難得可以同座，何以要忌諱赤裸",
+        "isCorrect": false,
+        "rationale": "這是《Shall We Talk》副歌再往後兩句的歌詞，並非緊接第一句。"
+      },
+      {
+        "text": "明月光，為何又照地堂",
+        "isCorrect": false,
+        "rationale": "這是《Shall We Talk》主歌第一句的歌詞，並非副歌接句。"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "era": "2000s",
+    "year": 2002,
+    "region": "TW",
+    "song": "S.H.E《戀人未滿》",
+    "question": "在 2000 年代初台灣女子團體代表作中，「再靠近一點點，就讓你牽手」緊接的下一句歌詞是什麼？",
+    "hint": "句式與前一句對仗，將「靠近」換成「勇敢」，把「牽手」變成「跟你走」。",
+    "options": [
+      {
+        "text": "你還等什麼，時間已經不多",
+        "isCorrect": false,
+        "rationale": "這是 S.H.E《戀人未滿》（2002 年）緊接「我就跟你走」之後的再下一句歌詞。"
+      },
+      {
+        "text": "再勇敢一點點，我就跟你走",
+        "isCorrect": true,
+        "rationale": "正確！出自 S.H.E 2002 年《戀人未滿》，施人誠填詞，「再靠近一點點，就讓你牽手，再勇敢一點點，我就跟你走」。"
+      },
+      {
+        "text": "再溫柔一點點，我點頭接受",
+        "isCorrect": false,
+        "rationale": "雖然符合曖昧主題，但並非《戀人未滿》的實際歌詞。"
+      },
+      {
+        "text": "友誼已走到盡頭，恨不得你快開口",
+        "isCorrect": false,
+        "rationale": "這是《戀人未滿》第一段副歌「友達以上，戀人未滿」後面的歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "era": "2000s",
+    "year": 2005,
+    "region": "HK",
+    "song": "陳奕迅《浮誇》",
+    "question": "在 2000 年代中期震撼樂壇的粵語歌曲中，「你當我是浮誇吧，誇張只因我很怕」的下一句歌詞是什麼？",
+    "hint": "歌詞用兩種沒有生命的硬物作比喻，反問這樣能否得到別人注意。",
+    "options": [
+      {
+        "text": "大個仔，很想得到認同吧",
+        "isCorrect": false,
+        "rationale": "語氣相近但屬於編造詞句，並非陳奕迅《浮誇》（2005 年）的歌詞。"
+      },
+      {
+        "text": "其實我，不喜歡這份沉默吧",
+        "isCorrect": false,
+        "rationale": "將歌曲主題轉為直白敘述，並非黃偉文填寫的原詞。"
+      },
+      {
+        "text": "似木頭，似石頭的話，得到注意嗎",
+        "isCorrect": true,
+        "rationale": "正確！出自陳奕迅 2005 年《浮誇》，黃偉文填詞，「你當我是浮誇吧，誇張只因我很怕，似木頭，似石頭的話，得到注意嗎」。"
+      },
+      {
+        "text": "其實怕被忘記，至放大來演吧",
+        "isCorrect": false,
+        "rationale": "這是《浮誇》副歌緊接「得到注意嗎」之後的下一句歌詞。"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "era": "2010s",
+    "year": 2010,
+    "region": "HK",
+    "song": "C AllStar《天梯》",
+    "question": "在 2010 年代初感人至深的粵語合唱金曲中，「幾多對，持續愛到幾多歲」緊接的下一句歌詞是什麼？",
+    "hint": "歌詞提到只要生命還在，仍然願意為對方付出一切。",
+    "options": [
+      {
+        "text": "千斤重，亦無懼怕風霜裡",
+        "isCorrect": false,
+        "rationale": "雖然押韻相同，但並非 C AllStar《天梯》（2010 年）的原始歌詞。"
+      },
+      {
+        "text": "當生命，仍能為你豁出去",
+        "isCorrect": true,
+        "rationale": "正確！出自 C AllStar 2010 年《天梯》，鍾晴填詞，「幾多對，持續愛到幾多歲，當生命，仍能為你豁出去」。"
+      },
+      {
+        "text": "千夫所指裡，誰理會誰",
+        "isCorrect": false,
+        "rationale": "這是《天梯》副歌後半段的詞句拼貼，並非緊接「幾多歲」的下一句。"
+      },
+      {
+        "text": "如若我，尚有氣力走下去",
+        "isCorrect": false,
+        "rationale": "這是《天梯》主歌開頭的歌詞，並非副歌接句。"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "era": "2010s",
+    "year": 2016,
+    "region": "TW",
+    "song": "周杰倫《告白氣球》",
+    "question": "在 2010 年代中期風靡華語圈的浪漫情歌中，「親愛的，愛上你，從那天起」的下一句歌詞是什麼？",
+    "hint": "只有六個字，形容愛情帶來的甜蜜感覺十分輕鬆自然。",
+    "options": [
+      {
+        "text": "眼睛裡全都是你",
+        "isCorrect": false,
+        "rationale": "這是《告白氣球》（2016 年）第二遍副歌的變化句（「親愛的，別任性，你的眼睛」），並非第一遍副歌接句。"
+      },
+      {
+        "text": "甜蜜的很輕易",
+        "isCorrect": true,
+        "rationale": "正確！出自周杰倫 2016 年《告白氣球》，方文山作詞，「親愛的，愛上你，從那天起，甜蜜的很輕易」。"
+      },
+      {
+        "text": "世界都變得美麗",
+        "isCorrect": false,
+        "rationale": "押韻相近但並非《告白氣球》的歌詞。"
+      },
+      {
+        "text": "塞納河畔的風景",
+        "isCorrect": false,
+        "rationale": "這是《告白氣球》主歌第一句「塞納河畔，左岸的咖啡」的意象混淆。"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "era": "2010s",
+    "year": 2015,
+    "region": "HK",
+    "song": "麥浚龍、謝安琪《羅生門》",
+    "question": "在 2010 年代中期引起全城熱議的粵語男女合唱歌中，「那動人時光，不用常回看」的下一句歌詞是什麼？",
+    "hint": "歌詞提到從回憶中提取溫暖以渡過寒冷冬天，然後把那扇窗關上。",
+    "options": [
+      {
+        "text": "能提取溫暖以後渡嚴寒，就關起那扇窗",
+        "isCorrect": true,
+        "rationale": "正確！出自麥浚龍與謝安琪 2015 年合唱曲《羅生門》，黃偉文填詞，「那動人時光，不用常回看，能提取溫暖以後渡嚴寒，就關起那扇窗」。"
+      },
+      {
+        "text": "若然還戀愛為何要健忘，仍舊愛這地方",
+        "isCorrect": false,
+        "rationale": "將男女雙方在歌中的立場混合改寫，並非《羅生門》原詞。"
+      },
+      {
+        "text": "其實你喜歡我，定還是我自作多情",
+        "isCorrect": false,
+        "rationale": "這是對《羅生門》故事設定的白話概括，並非歌詞。"
+      },
+      {
+        "text": "最動人時光，未必地老天荒",
+        "isCorrect": false,
+        "rationale": "這是《羅生門》前段「難忘的，因你太念念才難忘」的意象改寫，並非原句。"
+      }
+    ]
+  }
+];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // question.id -> selected option index
+    let currentMode = "ALL";
+
+    const progressText = document.getElementById("progress-text");
+    const answeredCountEl = document.getElementById("answered-count");
+    const scoreText = document.getElementById("score-text");
+    const progressFill = document.getElementById("progress-fill");
+    const navDots = document.getElementById("nav-dots");
+    const qTag = document.getElementById("q-tag");
+    const hintBtn = document.getElementById("hint-btn");
+    const hintBox = document.getElementById("hint-box");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const rationaleBox = document.getElementById("rationale-box");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const finishBtn = document.getElementById("finish-btn");
+    const resultCard = document.getElementById("result-card");
+
+    function filterQuestions(mode) {
+      currentMode = mode;
+      if (mode === "HK") {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.region.includes("HK"));
+      } else if (mode === "TW") {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.region.includes("TW"));
+      } else {
+        activeQuestions = [...ALL_QUESTIONS];
+      }
+      currentIndex = 0;
+      userAnswers = {};
+      resultCard.classList.remove("show");
+      renderQuestion();
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterQuestions(btn.dataset.mode);
+      });
+    });
+
+    function getScore() {
+      let score = 0;
+      activeQuestions.forEach(q => {
+        const ansIdx = userAnswers[q.id];
+        if (ansIdx !== undefined && q.options[ansIdx].isCorrect) {
+          score++;
+        }
+      });
+      return score;
+    }
+
+    function renderDots() {
+      navDots.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.textContent = idx + 1;
+        if (idx === currentIndex) dot.classList.add("current");
+        const ansIdx = userAnswers[q.id];
+        if (ansIdx !== undefined) {
+          dot.classList.add(q.options[ansIdx].isCorrect ? "correct" : "wrong");
+        }
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        navDots.appendChild(dot);
+      });
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const score = getScore();
+
+      progressText.textContent = `${currentIndex + 1} / ${total}`;
+      answeredCountEl.textContent = answeredCount;
+      scoreText.textContent = score;
+      progressFill.style.width = `${(answeredCount / total) * 100}%`;
+
+      const selectedIdx = userAnswers[q.id];
+      const isAnswered = selectedIdx !== undefined;
+
+      if (isAnswered) {
+        const regionLabel = q.region === "HK" ? "香港廣東歌" : (q.region === "TW" ? "台灣華語歌" : "港台經典");
+        qTag.textContent = `第 ${currentIndex + 1} 題 · ${q.year} 年 · ${regionLabel} · ${q.song}`;
+        qTag.classList.add("revealed");
+      } else {
+        qTag.textContent = `第 ${currentIndex + 1} 題 · 純歌詞盲測`;
+        qTag.classList.remove("revealed");
+      }
+
+      hintBox.textContent = `提示：${q.hint}`;
+      hintBox.classList.remove("show");
+      questionText.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = isAnswered;
+
+        if (isAnswered) {
+          if (opt.isCorrect) btn.classList.add("correct");
+          else if (idx === selectedIdx) btn.classList.add("wrong");
+        }
+
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const chosenOpt = q.options[selectedIdx];
+        const correctOpt = q.options.find(o => o.isCorrect);
+        rationaleBox.innerHTML = chosenOpt.isCorrect
+          ? `<strong style="color:#6ee7b7;">✓ 答對了！</strong>${chosenOpt.rationale}`
+          : `<strong style="color:#fda4af;">✗ 答錯了</strong>${chosenOpt.rationale}<br><span style="color:#94a3b8;display:inline-block;margin-top:6px;">正確接句：${correctOpt.rationale}</span>`;
+        rationaleBox.classList.add("show");
+      } else {
+        rationaleBox.classList.remove("show");
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+      renderDots();
+    }
+
+    function selectOption(idx) {
+      const q = activeQuestions[currentIndex];
+      if (userAnswers[q.id] !== undefined) return;
+      userAnswers[q.id] = idx;
+      renderQuestion();
+
+      if (Object.keys(userAnswers).length === activeQuestions.length) {
+        showResults();
+      }
+    }
+
+    hintBtn.addEventListener("click", () => {
+      hintBox.classList.toggle("show");
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+
+    function calcStats(filterFn) {
+      const subset = activeQuestions.filter(filterFn);
+      let correct = 0;
+      subset.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (ans !== undefined && q.options[ans].isCorrect) correct++;
+      });
+      return {
+        correct,
+        total: subset.length,
+        pct: subset.length ? Math.round((correct / subset.length) * 100) : 0
+      };
+    }
+
+    function showResults() {
+      const totalQ = activeQuestions.length;
+      const score = getScore();
+      const pct = Math.round((score / totalQ) * 100);
+
+      const s90 = calcStats(q => q.era === "1990s");
+      const s00 = calcStats(q => q.era === "2000s");
+      const s10 = calcStats(q => q.era === "2010s");
+      const sHK = calcStats(q => q.region.includes("HK"));
+      const sTW = calcStats(q => q.region.includes("TW"));
+
+      let title = "";
+      let desc = "";
+      let fitBadge = "";
+
+      if (pct >= 75) {
+        fitBadge = "極高（核心世代）";
+        if (s90.pct >= s10.pct + 15) {
+          title = "✅ 是！推算為 1980–1988 年出生（經典 80 後）";
+          desc = "你對 90 年代港台樂壇黃金時期的歌詞幾乎倒背如流，千禧年代金曲同樣熟悉，明顯成長於實體 CD、電視音樂節目與早期 K 房文化盛行的年代。";
+        } else if (s10.pct >= s90.pct + 15) {
+          title = "✅ 是！推算為 1995–2000 年出生（90 尾至千禧世代）";
+          desc = "你對 2000 年代末至 2010 年代青春電影金曲與串流時代代表作反應極快，同時具備 90 年代經典曲庫底蘊，屬於 90 尾跨世代樂迷。";
+        } else {
+          title = "✅ 是！推算為 1986–1996 年出生（80 尾至 90 中黃金世代）";
+          desc = "橫跨 1990、2000 與 2010 三個年代的歌詞你都具備自然語感，無需旋律提示就能直接接出下一句，是 80–00 年港台流行音樂圈最典型的成長受眾。";
+        }
+      } else if (pct >= 45) {
+        fitBadge = "中高（邊緣／跨世代）";
+        if (s90.pct > s00.pct && s90.pct > s10.pct) {
+          title = "⭕ 偏向 1978–1985 年出生（70 尾至 80 初）";
+          desc = "90 年代經典曲目命中率最高，但 2010 年代後的流行曲較少接觸，顯示你的主要聽歌黃金期集中在 90 年代至千禧初。";
+        } else if (s10.pct >= s90.pct) {
+          title = "⭕ 偏向 1998–2004 年出生（90 尾至 00 初）";
+          desc = "你對 2010 年代電影主題曲與代表作較為熟悉，部分 90 年代經典則主要透過後期翻唱或懷舊歌單認識。";
+        } else {
+          title = "⭕ 符合 1985–2000 年出生，但非重度流行樂迷";
+          desc = "你的年代分佈落在 80–00 世代區間，對國民度最高的幾首神曲有記憶，但平日聽歌可能分散於其他曲風。";
+        }
+      } else {
+        fitBadge = "較低（非核心受眾）";
+        title = "❌ 較可能非 1980–2000 年港台流行圈受眾";
+        desc = "答對題數較少，受測者較可能為 2005 年後出生的 Z/Alpha 世代，或成長期主要聆聽歐美、日韓（K-Pop/J-Pop）、獨立音樂或非華語／粵語曲風。";
+      }
+
+      let regionLabel = "港台雙修";
+      if (sHK.total > 0 && sTW.total > 0) {
+        if (sHK.pct - sTW.pct >= 20) regionLabel = "偏香港廣東歌";
+        else if (sTW.pct - sHK.pct >= 20) regionLabel = "偏台灣華語歌";
+      } else if (sHK.total > 0) {
+        regionLabel = "香港廣東歌專場";
+      } else {
+        regionLabel = "台灣華語歌專場";
+      }
+
+      document.getElementById("verdict-title").textContent = title;
+      document.getElementById("verdict-desc").textContent = desc;
+      document.getElementById("stat-total").textContent = `${score} / ${totalQ} (${pct}%)`;
+      document.getElementById("stat-era-fit").textContent = fitBadge;
+      document.getElementById("stat-region").textContent = regionLabel;
+
+      const breakdown = document.getElementById("breakdown-list");
+      const rows = [
+        { label: `1990 年代經典（${s90.correct} / ${s90.total} 題）`, pct: s90.pct },
+        { label: `2000 年代千禧金曲（${s00.correct} / ${s00.total} 題）`, pct: s00.pct },
+        { label: `2010 年代流行代表（${s10.correct} / ${s10.total} 題）`, pct: s10.pct },
+        { label: `香港廣東歌（${sHK.correct} / ${sHK.total} 題）`, pct: sHK.pct },
+        { label: `台灣華語歌（${sTW.correct} / ${sTW.total} 題）`, pct: sTW.pct }
+      ].filter(r => !r.label.includes("/ 0 題"));
+
+      breakdown.innerHTML = rows.map(r => `
+        <div class="bar-row">
+          <div class="bar-head"><span>${r.label}</span><span>${r.pct}%</span></div>
+          <div class="bar-bg"><div class="bar-val" style="width:${r.pct}%"></div></div>
+        </div>
+      `).join("");
+
+      resultCard.classList.add("show");
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("copy-btn").addEventListener("click", () => {
+      const totalQ = activeQuestions.length;
+      const score = getScore();
+      const title = document.getElementById("verdict-title").textContent;
+      const summary = `【90–2010年代港台流行曲歌詞接龍測試】\n得分：${score} / ${totalQ} 題\n推算結果：${title}`;
+      navigator.clipboard.writeText(summary).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      filterQuestions(currentMode);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const keyMap = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2, "4": 3, "d": 3, "D": 3 };
+      if (e.key in keyMap) {
+        selectOption(keyMap[e.key]);
+      } else if (e.key === "ArrowRight") {
+        if (currentIndex < activeQuestions.length - 1) { currentIndex++; renderQuestion(); }
+      } else if (e.key === "ArrowLeft") {
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
